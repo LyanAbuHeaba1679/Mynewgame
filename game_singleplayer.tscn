@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://bf3wnwihk7ymg"]
+
+[ext_resource type="Script" uid="uid://2078bnnk7lw0" path="res://game.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://ctgumjaytuoch" path="res://level/level.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://vh7pmputa7r3" path="res://player/player.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://c7ai4bigaryci" path="res://gui/pause_menu_singleplayer.tscn" id="4_x6l06"]
+[ext_resource type="Texture2D" uid="uid://coj0d33vyyqx1" path="res://player/bullet.webp" id="5_2olji"]
+[ext_resource type="Script" uid="uid://dh477skbiacvq" path="res://area_2d.gd" id="6_hsw1h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hsw1h"]
+radius = 24.0
+
+[node name="Main" type="Node"]
+process_mode = 3
+script = ExtResource("2")
+
+[node name="eneme" parent="." instance=ExtResource("3")]
+
+[node name="Player" parent="eneme" groups=["Player"] instance=ExtResource("4")]
+position = Vector2(283, 639)
+
+[node name="InterfaceLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="PauseMenu" parent="InterfaceLayer" instance=ExtResource("4_x6l06")]
+visible = false
+offset_left = -102.0
+offset_top = 1.0
+offset_right = -102.0
+offset_bottom = 1.0
+
+[node name="Label" type="Label" parent="InterfaceLayer"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+offset_left = 6.0
+offset_top = -8.0
+offset_right = 411.0
+offset_bottom = 210.0
+theme_override_font_sizes/font_size = 90
+text = " 	YOU Win"
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Bullet" type="Sprite2D" parent="Node2D"]
+position = Vector2(832.00006, 620.00006)
+scale = Vector2(2.5625, 3)
+texture = ExtResource("5_2olji")
+
+[node name="Area2D" type="Area2D" parent="Node2D"]
+script = ExtResource("6_hsw1h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D"]
+position = Vector2(830, 618)
+shape = SubResource("CircleShape2D_hsw1h")
+
+[connection signal="coin_collected" from="eneme/Player" to="InterfaceLayer/PauseMenu" method="_on_coin_collected"]
+[connection signal="body_entered" from="Node2D/Area2D" to="." method="_on_area_2d_body_entered"]
